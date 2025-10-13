@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:15
+    container_name: ${DB_CONTAINER_NAME:-test-db}
+    restart: always
+    ports:
+      - '${DB_PORT:-5432}:5432'
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    volumes:
+      - test_db_data:/var/lib/postgresql/data
+
+volumes:
+  test_db_data:
